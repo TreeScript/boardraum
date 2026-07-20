@@ -7,9 +7,9 @@ export interface BaseTokenPayload {
 }
 
 export interface AccessTokenPayload extends BaseTokenPayload {
-    tokenTypes: "access"
+    tokenType: "access"
     roles: string[]
-    permission: string[]
+    permissions: string[]
 }
 
 export interface RefreshTokenPayload extends BaseTokenPayload {
@@ -20,7 +20,7 @@ export interface VerifiedAccessToken {
     memberId: string
     sessionId: string
     roles: string[]
-    permission: string[]
+    permissions: string[]
 }
 
 export interface VerifiedRefreshToken {

@@ -1,15 +1,19 @@
 import type { NextRequest } from "next/server"
 import { handleApiError } from "../error/errorHandler"
 
-export type ApiRouteHandler<Context = Record<string, never>> = (
+export interface ApiRouteContext<Params = unknown> {
+    params: Promise<Params>
+}
+
+export type ApiRouteHandler<Params = unknown> = (
     request: NextRequest,
-    context: Context
+    context: ApiRouteContext<Params>
 ) => Promise<Response> 
 
-export const withApiHandler = <Context = Record<string, never>>(handler: ApiRouteHandler<Context>) => {
+export const withApiHandler = <Params = unknown>(handler: ApiRouteHandler<Params>) => {
     return async (
         request: NextRequest,
-        context: Context
+        context: ApiRouteContext<Params>
     ): Promise<Response> => {
         try {
             return await handler(request, context)
