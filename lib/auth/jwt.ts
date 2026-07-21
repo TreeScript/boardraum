@@ -118,15 +118,16 @@ export const verifyRefreshToken = async (token: string): Promise<VerifiedRefresh
                 algorithms: ["HS256"]
             }
         )
-        if(payload.tokenType !== "refersh") {
-            throw new Error("Invalid token type")
+        if(payload.tokenType !== "refresh") {
+            throw new Error(`Invalid refresh token type: ${String(payload.tokenType)}`)
         }
 
         return {
             memberId: validateStringClaim(payload.memberId, "memberId"),
             sessionId: validateStringClaim(payload.sessionId, "sessionId"),
         }
-    } catch {
+    } catch(error) {
+        console.error("[AUTH_REFRESH_TOKEN_VERIFY_ERROR]", error)
         throw new AppError({
             code: ERROR_CODES.UNAUTHORIZED,
             message: "인증 정보가 만료되었습니다.",

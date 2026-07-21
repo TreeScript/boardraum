@@ -14,10 +14,8 @@ import {
 export const GET = withApiHandler(
     async () => {
         const accessToken = await createAccessToken({
-            memberId:
-                "11111111-1111-1111-1111-111111111111",
-            sessionId:
-                "22222222-2222-2222-2222-222222222222",
+            memberId: "11111111-1111-1111-1111-111111111111",
+            sessionId: "22222222-2222-2222-2222-222222222222",
             roles: ["ADMIN"],
             permissions: [
                 "member.read",
@@ -27,25 +25,14 @@ export const GET = withApiHandler(
 
         const refreshToken =
             await createRefreshToken({
-                memberId:
-                    "11111111-1111-1111-1111-111111111111",
-                sessionId:
-                    "22222222-2222-2222-2222-222222222222"
+                memberId: "11111111-1111-1111-1111-111111111111",
+                sessionId: "22222222-2222-2222-2222-222222222222"
             })
 
-        const accessPayload =
-            await verifyAccessToken(
-                accessToken
-            )
+        const accessPayload = await verifyAccessToken(accessToken)
 
-        const refreshPayload =
-            await verifyRefreshToken(
-                refreshToken
-            )
+        const refreshPayload = await verifyRefreshToken(refreshToken)
 
-        return createSuccessResponse({
-            accessPayload,
-            refreshPayload
-        })
+        return createSuccessResponse({accessPayload, refreshPayload})
     }
 )
