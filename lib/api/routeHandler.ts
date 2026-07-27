@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server"
-import { handleApiError } from "../error/errorHandler"
+import { handleApiError } from "../errors/errorHandler"
 
 export interface ApiRouteContext<Params = unknown> {
     params: Promise<Params>

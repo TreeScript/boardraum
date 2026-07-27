@@ -1,14 +1,14 @@
 import { jwtVerify, SignJWT, type JWTPayload } from "jose"
 import { AUTH_CONFIG } from "@/config/auth"
 import { env } from "@/lib/env/env"
-import { AppError } from "@/lib/error/AppError"
+import { AppError } from "@/lib/errors/AppError"
 import type {
     AccessTokenPayload,
     RefreshTokenPayload,
     VerifiedAccessToken,
     VerifiedRefreshToken,
 } from "@/lib/auth/tokenTypes"
-import { ERROR_CODES } from "../error/errorCode"
+import { ERROR_CODES } from "../constants/codes/errorCode"
 
 const textEncoder = new TextEncoder()
 

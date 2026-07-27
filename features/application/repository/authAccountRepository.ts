@@ -12,11 +12,6 @@ export const findByLoginId = (provider: AuthProvider, loginId: string) => {
     })
 }
 
-export const create = (
-    tx: Prisma.TransactionClient,
-    data: Prisma.AuthAccountCreateInput
-) => {
-    return tx.authAccount.create({
-        data
-    })
+export const create = (tx: Prisma.TransactionClient, data: Prisma.AuthAccountCreateInput) => {
+    return tx.authAccount.create({ data })
 }

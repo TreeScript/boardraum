@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server"
-import { AppError } from "@/lib/error/AppError"
-import { ERROR_CODES } from "@/lib/error/errorCode"
+import { AppError } from "@/lib/errors/AppError"
+import { ERROR_CODES } from "@/lib/constants/codes/errorCode"
 
 export const parseJsonBody = async (request: NextRequest): Promise<unknown> => {
     try {

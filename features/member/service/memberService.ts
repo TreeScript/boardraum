@@ -1,8 +1,8 @@
 import { mapMemberToDetailDto, mapMemberToListItemDto } from "@/features/member/mapper/memberMapper"
 import { findMemberById, findMembers } from "@/features/member/repository/memberRepository"
 import type { MemberDetailDto, MemberListItemDto } from "@/features/member/dto"
-import { AppError } from "@/lib/error/AppError"
-import { ERROR_CODES } from "@/lib/error/errorCode"
+import { AppError } from "@/lib/errors/AppError"
+import { ERROR_CODES } from "@/lib/constants/codes/errorCode"
 
 interface GetMemberListInput {
     page: number

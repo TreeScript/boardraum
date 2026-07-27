@@ -18,11 +18,6 @@ export const findByEmail = async (email: string) => {
     })
 }
 
-export const create = (
-    tx: Prisma.TransactionClient,
-    data: Prisma.MemberCreateInput
-) => {
-    return tx.member.create({
-        data
-    })
+export const create = (tx: Prisma.TransactionClient, data: Prisma.MemberCreateInput) => {
+    return tx.member.create({ data })
 }
