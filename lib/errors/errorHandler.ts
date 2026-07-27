@@ -1,6 +1,6 @@
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library"
 import { createErrorResponse } from "../api/apiResponse"
-import { ERROR_CODES } from "./errorCode"
+import { ERROR_CODES } from "../constants/codes/errorCode"
 import { isAppError } from "./isAppError"
 import { logServerError } from "./errorLogger"
 

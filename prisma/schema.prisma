@@ -3,8 +3,8 @@ generator client {
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 /**
@@ -59,7 +59,7 @@ model Member {
   nickname       String       @unique @db.VarChar(30)
   email          String?      @unique @db.VarChar(100)
   profileImage   String?      @db.Text
-  status         MemberStatus @default(APPROVED)
+  status         MemberStatus @default(PENDING)
   joinedAt       DateTime     @default(now()) @db.Timestamptz(3)
   approvedAt     DateTime?    @db.Timestamptz(3)
   rejectedAt     DateTime?    @db.Timestamptz(3)
@@ -77,7 +77,7 @@ model Member {
   hostedEvents         Event[]              @relation("EventHost")
   participations       EventParticipation[]
   reviewedApplications JoinApplication[]    @relation("ApplicationReviewer")
-  approvedApplication  JoinApplication?     @relation("ApprovedApplicationMember")
+  joinApplication      JoinApplication?     @relation("JoinApplicationMember")
 
   auditLogs     AuditLog[]     @relation("AuditActor")
   notifications Notification[]
@@ -218,11 +218,11 @@ model JoinApplication {
   reviewedById String?   @db.Uuid
   reviewMemo   String?   @db.Text
 
-  memberId String? @unique @db.Uuid
+  memberId String @unique @db.Uuid
 
   reviewedBy Member? @relation("ApplicationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
 
-  member Member? @relation("ApprovedApplicationMember", fields: [memberId], references: [id], onDelete: SetNull)
+  member Member? @relation("JoinApplicationMember", fields: [memberId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)

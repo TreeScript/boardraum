@@ -1,6 +1,6 @@
 import type { VerifiedAccessToken } from "@/lib/auth/tokenTypes"
-import { AppError } from "@/lib/error/AppError"
-import { ERROR_CODES } from "@/lib/error/errorCode"
+import { AppError } from "@/lib/errors/AppError"
+import { ERROR_CODES } from "@/lib/constants/codes/errorCode"
 
 export const hasRole = (session: VerifiedAccessToken, roleCode: string): boolean => {
     return session.roles.includes(roleCode)

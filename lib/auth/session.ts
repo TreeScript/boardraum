@@ -1,7 +1,7 @@
 import { getAccessTokenCookie } from "@/lib/auth/cookie"
 import { verifyAccessToken } from "@/lib/auth/jwt"
-import { AppError } from "@/lib/error/AppError"
-import { ERROR_CODES } from "@/lib/error/errorCode"
+import { AppError } from "@/lib/errors/AppError"
+import { ERROR_CODES } from "@/lib/constants/codes/errorCode"
 import type { VerifiedAccessToken } from "@/lib/auth/tokenTypes"
 
 export const getCurrentSession = async (): Promise<VerifiedAccessToken | null> => {

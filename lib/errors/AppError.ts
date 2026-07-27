@@ -1,4 +1,4 @@
-import type { ErrorCode } from "./errorCode"
+import type { ErrorCode } from "../constants/codes/errorCode"
 
 interface AppErrorOptions {
     code: ErrorCode
