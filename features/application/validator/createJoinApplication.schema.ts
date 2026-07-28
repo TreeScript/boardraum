@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-const NICKNAME_PATTERN = /^[가-힣a-zA-Z0-9 _.-]+$/
+const NICKNAME_PATTERN = /^[가-힣a-zA-Z0-9 _./-]+$/
 const LOGIN_ID_PATTERN = /^[a-zA-Z0-9]+$/
 const PASSWORD_LETTER_PATTERN = /[a-zA-Z]/
 const PASSWORD_NUMBER_PATTERN = /[0-9]/
@@ -14,7 +14,7 @@ export const createJoinApplicationSchema = z.object({
         .max(30, "닉네임은 30자 이하로 입력해주세요.")
         .regex(
             NICKNAME_PATTERN,
-            "닉네임에는 한글, 영문, 숫자, 공백만 사용할 수 있습니다."
+            "보드라움 동호회 활동명입니다. 이름/출생연도/지역 형식을 권장합니다."
         ),
 
     loginId: z

@@ -3,6 +3,7 @@ import { createErrorResponse } from "../api/apiResponse"
 import { ERROR_CODES } from "../constants/codes/errorCode"
 import { isAppError } from "./isAppError"
 import { logServerError } from "./errorLogger"
+import { ZodError } from "zod"
 
 interface ErrorHandlerContext {
     method?: string
@@ -62,6 +63,17 @@ export const handleApiError = (
             },
             error.statusCode
         )
+    }
+
+    if(error instanceof ZodError) {
+
+        const zodErrorResponse = {
+            code: ERROR_CODES.VALIDATION_ERROR,
+            message: "입력값이 올바르지 않습니다.",
+            details: error.issues
+        }
+
+        return createErrorResponse(zodErrorResponse, 400)
     }
 
     if(

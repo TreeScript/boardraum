@@ -22,7 +22,7 @@ export const setAccessTokenCookie = async (token: string): Promise<void> => {
     )
 }
 
-export const setRefrshTokenCookie = async (token: string): Promise<void> => {
+export const setRefreshTokenCookie = async (token: string): Promise<void> => {
     const cookieStore = await cookies()
 
     cookieStore.set(
