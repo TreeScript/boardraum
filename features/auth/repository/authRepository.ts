@@ -19,22 +19,6 @@ const rolePermissionSelect = {
     }
 }
 
-const memberRoleWhere = {
-    where: {
-        OR: [
-            {
-                expiresAt: null
-            },
-            {
-                expiresAt: {
-                    gt: new Date()
-                }
-            }
-        ]
-    },
-    select: rolePermissionSelect
-}
-
 const loginAccountSelect = {
     id: true,
     memberId: true,
